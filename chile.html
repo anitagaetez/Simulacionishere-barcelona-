@@ -4984,6 +4984,7 @@ async function manejarRetorno(){
 // Datos: public.zonas_alerta (puntos con radio, color de día y de noche) y public.zonas_comuna (color por comuna, CEAD).
 let ZONAS_ALERTA = [];
 const ZONAS_COMUNA = {};
+const ZONAS_COMUNA_NOCHE = {};
 let ultimosCandidatos = [];
 let fichaActual = null;
 let saltarSemaforo = false;
@@ -4995,11 +4996,11 @@ async function cargarSemaforo(){
   if (!supabaseClient) return;
   try {
     const [a, c] = await Promise.all([
-      supabaseClient.from("zonas_alerta").select("nombre, lat, lng, radio_m, color_dia, color_noche, aviso, fuente").eq("ciudad", "Santiago"),
-      supabaseClient.from("zonas_comuna").select("comuna, color")
+      supabaseClient.from("zonas_alerta").select("nombre, lat, lng, radio_m, color_dia, color_noche, aviso, fuente"),
+      supabaseClient.from("zonas_comuna").select("comuna, color, color_noche")
     ]);
     if (!a.error && Array.isArray(a.data)) ZONAS_ALERTA = a.data;
-    if (!c.error && Array.isArray(c.data)) c.data.forEach(r => { ZONAS_COMUNA[claveComuna(r.comuna)] = r.color; });
+    if (!c.error && Array.isArray(c.data)) c.data.forEach(r => { ZONAS_COMUNA[claveComuna(r.comuna)] = r.color; if (r.color_noche) ZONAS_COMUNA_NOCHE[claveComuna(r.comuna)] = r.color_noche; });
   } catch (e) {}
 }
 function claveComuna(n){ return String(n || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
@@ -5022,7 +5023,8 @@ function colorPunto(lat, lng, comuna){
     if (comuna === "Santiago" || comuna === "Estación Central") return { color: "roja", zona: comuna, aviso: "" };
   }
   if (comuna === "Providencia") return { color: "verde", zona: comuna, aviso: "" };
-  const c = ZONAS_COMUNA[claveComuna(comuna)];
+  const k = claveComuna(comuna);
+  const c = (noche && ZONAS_COMUNA_NOCHE[k]) || ZONAS_COMUNA[k];
   return c ? { color: c, zona: comuna, aviso: "" } : null;
 }
 function colorDe(p){ return p ? colorPunto(p.lat, p.lng, p.zone) : null; }
