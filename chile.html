@@ -4999,9 +4999,10 @@ async function cargarSemaforo(){
       supabaseClient.from("zonas_comuna").select("comuna, color")
     ]);
     if (!a.error && Array.isArray(a.data)) ZONAS_ALERTA = a.data;
-    if (!c.error && Array.isArray(c.data)) c.data.forEach(r => { ZONAS_COMUNA[r.comuna] = r.color; });
+    if (!c.error && Array.isArray(c.data)) c.data.forEach(r => { ZONAS_COMUNA[claveComuna(r.comuna)] = r.color; });
   } catch (e) {}
 }
+function claveComuna(n){ return String(n || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
 function esNoche(){
   const h = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "America/Santiago", hour: "2-digit", hour12: false }).format(new Date()));
   return h >= 20 || h < 7;
@@ -5021,7 +5022,7 @@ function colorPunto(lat, lng, comuna){
     if (comuna === "Santiago" || comuna === "Estación Central") return { color: "roja", zona: comuna, aviso: "" };
   }
   if (comuna === "Providencia") return { color: "verde", zona: comuna, aviso: "" };
-  const c = ZONAS_COMUNA[comuna];
+  const c = ZONAS_COMUNA[claveComuna(comuna)];
   return c ? { color: c, zona: comuna, aviso: "" } : null;
 }
 function colorDe(p){ return p ? colorPunto(p.lat, p.lng, p.zone) : null; }
