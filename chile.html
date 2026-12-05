@@ -558,6 +558,16 @@
   .sem-aqui{ max-width: 420px; margin: 8px auto 0; border-radius: 14px; padding: 10px 12px; font-size: 0.88rem; line-height: 1.4; text-align: center; }
   .sem-aqui-btn{ display: block; width: 100%; margin-top: 8px; background: #2BB673; color: #fff; border: none; border-radius: 999px;
                  padding: 10px 14px; font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+  .sem-sin{ background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); }
+  .guard-on{ font-size: 0.75rem; opacity: 0.7; margin: 6px 0 0; text-align: center; }
+  .guard-on[hidden], .guard-alerta[hidden]{ display: none; }
+  .guard-alerta{ position: fixed; left: 12px; right: 12px; top: 12px; z-index: 9999; background: #B71C1C; color: #fff; border-radius: 16px;
+                 padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: center;
+                 animation: guardPulso 1.2s ease-in-out 3; }
+  .guard-alerta p{ margin: 0 0 6px; }
+  .guard-ok{ display: block; width: 100%; margin-top: 8px; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.6);
+             border-radius: 999px; padding: 8px; font-family: inherit; font-size: 0.9rem; cursor: pointer; }
+  @keyframes guardPulso{ 50%{ transform: scale(1.03); } }
   .sos-btn{ display: block; margin: 6px auto 0; background: rgba(229,57,53,0.15); color: #FF8A80; border: 1px solid rgba(229,57,53,0.45);
             border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .ruta-panel{ width: 100%; max-width: 520px; background: var(--bg-panel-raise); color: var(--cream);
@@ -1186,6 +1196,8 @@
       </div>
       <p class="locate-status" id="locate-status"></p>
       <div class="sem-aqui" id="sem-aqui" hidden><span id="sem-aqui-txt"></span><button type="button" class="sem-aqui-btn" id="sem-aqui-btn" data-i18n="aqui_btn" hidden>🟢 Te llevo por calles seguras</button></div>
+      <p class="guard-on" id="guard-on" data-i18n="guard_on" hidden>🛡️</p>
+      <div class="guard-alerta" id="guard-alerta" role="alert" hidden><p id="guard-txt"></p><button type="button" class="sem-aqui-btn" id="guard-btn" data-i18n="aqui_btn">🟢 Te llevo por calles seguras</button><button type="button" class="guard-ok" id="guard-ok" data-i18n="guard_ok">Entendido</button></div>
       <button type="button" class="sos-btn" id="sos-btn" data-i18n="sos_btn">🆘 Emergencias</button>
 
       <div class="manual-search">
@@ -2589,6 +2601,8 @@ const I18N_CHILE = {
     sem_habla: "Cuidado. {a}",
     aqui_verde: "Estás en zona tranquila.", aqui_amarilla: "Estás en zona de precaución: cuida tu celular y tu bolso.", aqui_roja: "Estás en zona de riesgo. No te alejes de las avenidas con gente.",
     aqui_btn: "🟢 Te llevo por calles seguras", aqui_ir: "Te llevo hacia {z}, zona tranquila.",
+    aqui_sin: "⚪ Aún no tengo datos de seguridad de {z}.", guard_hacia: "Vas caminando hacia una zona de riesgo: {z}.", guard_dentro: "Entraste a una zona de riesgo: {z}.",
+    guard_ok: "Entendido", guard_on: "🛡️ Te aviso si caminas hacia una zona de riesgo (con la app abierta).",
     sos_btn: "🆘 Emergencias", sos_t: "Emergencias en Chile",
     sos_amb: "🚑 Ambulancia · 131", sos_pol: "🚓 Carabineros · 133", sos_bom: "🚒 Bomberos · 132", sos_cerrar: "Cerrar"
   },
@@ -2625,6 +2639,8 @@ const I18N_CHILE = {
     sem_habla: "Careful. {a}",
     aqui_verde: "You're in a calm area.", aqui_amarilla: "You're in a caution area: keep an eye on your phone and bag.", aqui_roja: "You're in a high-risk area. Stay on busy main streets.",
     aqui_btn: "🟢 Take me along safe streets", aqui_ir: "Taking you towards {z}, a calm area.",
+    aqui_sin: "⚪ I don't have safety data for {z} yet.", guard_hacia: "You're walking towards a high-risk area: {z}.", guard_dentro: "You've entered a high-risk area: {z}.",
+    guard_ok: "Got it", guard_on: "🛡️ I'll warn you if you walk towards a risky area (with the app open).",
     sos_btn: "🆘 Emergency", sos_t: "Emergency numbers in Chile",
     sos_amb: "🚑 Ambulance · 131", sos_pol: "🚓 Police (Carabineros) · 133", sos_bom: "🚒 Fire brigade · 132", sos_cerrar: "Close"
   },
@@ -2661,6 +2677,8 @@ const I18N_CHILE = {
     sem_habla: "Attention. {a}",
     aqui_verde: "Tu es dans un quartier calme.", aqui_amarilla: "Tu es dans une zone de prudence : surveille ton portable et ton sac.", aqui_roja: "Tu es dans une zone à risque. Reste sur les grandes avenues animées.",
     aqui_btn: "🟢 Emmène-moi par des rues sûres", aqui_ir: "Je t'emmène vers {z}, un quartier calme.",
+    aqui_sin: "⚪ Je n'ai pas encore de données de sécurité pour {z}.", guard_hacia: "Tu marches vers une zone à risque : {z}.", guard_dentro: "Tu es entré dans une zone à risque : {z}.",
+    guard_ok: "Compris", guard_on: "🛡️ Je te préviens si tu marches vers une zone à risque (app ouverte).",
     sos_btn: "🆘 Urgences", sos_t: "Urgences au Chili",
     sos_amb: "🚑 Ambulance · 131", sos_pol: "🚓 Police (Carabineros) · 133", sos_bom: "🚒 Pompiers · 132", sos_cerrar: "Fermer"
   },
@@ -2697,6 +2715,8 @@ const I18N_CHILE = {
     sem_habla: "Attenzione. {a}",
     aqui_verde: "Sei in una zona tranquilla.", aqui_amarilla: "Sei in una zona di attenzione: tieni d'occhio telefono e borsa.", aqui_roja: "Sei in una zona a rischio. Resta sui viali principali con gente.",
     aqui_btn: "🟢 Portami per strade sicure", aqui_ir: "Ti porto verso {z}, una zona tranquilla.",
+    aqui_sin: "⚪ Non ho ancora dati sulla sicurezza di {z}.", guard_hacia: "Stai camminando verso una zona a rischio: {z}.", guard_dentro: "Sei entrato in una zona a rischio: {z}.",
+    guard_ok: "Ho capito", guard_on: "🛡️ Ti avviso se cammini verso una zona a rischio (con l'app aperta).",
     sos_btn: "🆘 Emergenze", sos_t: "Emergenze in Cile",
     sos_amb: "🚑 Ambulanza · 131", sos_pol: "🚓 Polizia (Carabineros) · 133", sos_bom: "🚒 Vigili del fuoco · 132", sos_cerrar: "Chiudi"
   },
@@ -2783,6 +2803,8 @@ const I18N_CHILE = {
     sem_fuente: "Semáforo isHere: conhecimento local e estatísticas públicas de crimes (CEAD, Chile).", sem_habla: "Cuidado. {a}",
     aqui_verde: "Você está numa região tranquila.", aqui_amarilla: "Você está numa região de atenção: cuide do celular e da bolsa.", aqui_roja: "Você está numa região de risco. Fique nas avenidas movimentadas.",
     aqui_btn: "🟢 Me leve por ruas seguras", aqui_ir: "Vou te levar até {z}, uma região tranquila.",
+    aqui_sin: "⚪ Ainda não tenho dados de segurança de {z}.", guard_hacia: "Você está caminhando para uma região de risco: {z}.", guard_dentro: "Você entrou numa região de risco: {z}.",
+    guard_ok: "Entendi", guard_on: "🛡️ Eu te aviso se você caminhar para uma região de risco (com o app aberto).",
     sos_btn: "🆘 Emergências", sos_t: "Emergências no Chile",
     sos_amb: "🚑 Ambulância · 131", sos_pol: "🚓 Polícia (Carabineros) · 133", sos_bom: "🚒 Bombeiros · 132", sos_cerrar: "Fechar"
   },
@@ -2869,6 +2891,8 @@ const I18N_CHILE = {
     sem_fuente: "isHere-Ampel: Ortskenntnis und öffentliche Kriminalstatistik (CEAD, Chile).", sem_habla: "Vorsicht. {a}",
     aqui_verde: "Du bist in einer ruhigen Gegend.", aqui_amarilla: "Du bist in einer Gegend, in der Vorsicht geboten ist: Pass auf Handy und Tasche auf.", aqui_roja: "Du bist in einer gefährlichen Gegend. Bleib auf belebten Hauptstraßen.",
     aqui_btn: "🟢 Bring mich über sichere Straßen", aqui_ir: "Ich bringe dich nach {z}, eine ruhige Gegend.",
+    aqui_sin: "⚪ Für {z} habe ich noch keine Sicherheitsdaten.", guard_hacia: "Du gehst auf eine gefährliche Gegend zu: {z}.", guard_dentro: "Du bist in eine gefährliche Gegend gekommen: {z}.",
+    guard_ok: "Verstanden", guard_on: "🛡️ Ich warne dich, wenn du auf eine gefährliche Gegend zugehst (bei geöffneter App).",
     sos_btn: "🆘 Notruf", sos_t: "Notrufnummern in Chile",
     sos_amb: "🚑 Krankenwagen · 131", sos_pol: "🚓 Polizei (Carabineros) · 133", sos_bom: "🚒 Feuerwehr · 132", sos_cerrar: "Schließen"
   }
@@ -5093,26 +5117,34 @@ function semaforoAqui(hablarAviso){
   const o = origenActual();
   const comuna = posicionUsuario ? nearestZoneWithDistance(o.lat, o.lng).zone : zoneSelect.value;
   const c = o ? colorPunto(o.lat, o.lng, comuna) : null;
-  dot.hidden = !c; box.hidden = !c;
-  if (!c) return;
+  dot.hidden = false; box.hidden = false;
+  if (!c){
+    // Sin datos: se dice claro, nunca se pinta verde por defecto.
+    dot.textContent = "⚪"; dot.title = t("aqui_sin", { z: comuna || "" });
+    box.className = "sem-aqui sem-sin";
+    document.getElementById("sem-aqui-txt").textContent = t("aqui_sin", { z: comuna || "" });
+    document.getElementById("sem-aqui-btn").hidden = true;
+    return;
+  }
   dot.textContent = { verde: "🟢", amarilla: "🟡", roja: "🔴" }[c.color];
   dot.title = t("sem_" + c.color);
   box.className = "sem-aqui sem-" + c.color;
   let txt = t("aqui_" + c.color) + (c.color !== "verde" && c.aviso ? " " + c.aviso : "") + (c.color === "roja" && esNoche() ? " " + t("sem_noche") : "");
   document.getElementById("sem-aqui-txt").textContent = txt;
   // Punto verde más cercano al que se llega sin cruzar otra zona roja.
-  destinoSeguro = null;
   const btn = document.getElementById("sem-aqui-btn");
-  if (c.color !== "verde"){
-    const noche = esNoche();
-    destinoSeguro = ZONAS_ALERTA.filter(z => (noche ? z.color_noche : z.color_dia) === "verde")
-      .map(z => ({ z, km: distanceKm(o.lat, o.lng, z.lat, z.lng) }))
-      // A pie (hasta 2,5 km) el camino no puede cruzar otra zona roja; más lejos se va en metro o bus.
-      .filter(x => x.km <= 12 && (x.km > 2.5 || !rutaRiesgo(o, x.z, c.zona)))
-      .sort((a, b) => a.km - b.km)[0] || null;
-  }
+  destinoSeguro = c.color !== "verde" ? calcDestinoSeguro(o, c.zona) : null;
   btn.hidden = !destinoSeguro;
   if (hablarAviso && c.color !== "verde") hablar(L => t("sem_habla", { a: t("aqui_" + c.color, {}, L) }, L));
+}
+// Punto verde más cercano. A pie (hasta 2,5 km) el camino no puede cruzar una zona roja; más lejos se va en metro o bus.
+function calcDestinoSeguro(o, excluir){
+  if (!o) return null;
+  const noche = esNoche();
+  return ZONAS_ALERTA.filter(z => (noche ? z.color_noche : z.color_dia) === "verde")
+    .map(z => ({ z, km: distanceKm(o.lat, o.lng, z.lat, z.lng) }))
+    .filter(x => x.km <= 12 && (x.km > 2.5 || !rutaRiesgo(o, x.z, excluir)))
+    .sort((a, b) => a.km - b.km)[0] || null;
 }
 function irZonaSegura(){
   if (!destinoSeguro) return;
@@ -5121,6 +5153,49 @@ function irZonaSegura(){
   registrarEvento("ruta_zona_segura", null, zoneSelect.value);
   hablar(L => t("aqui_ir", { z: z.nombre }, L));
   window.open(`https://www.google.com/maps/dir/?api=1&destination=${z.lat},${z.lng}&travelmode=${modo}&dir_action=navigate`, "_blank", "noopener");
+}
+
+// ===== Guardián: con la app abierta, sigue la ubicación y avisa si el turista camina hacia una zona roja =====
+let guardianId = null;
+const guardianPrev = {};      // distancia anterior al borde de cada zona roja
+const guardianAvisado = {};   // última vez que se avisó por cada zona
+function iniciarGuardian(){
+  if (guardianId !== null || !navigator.geolocation) return;
+  guardianId = navigator.geolocation.watchPosition(pos => {
+    posicionUsuario = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    semaforoAqui(false);
+    revisarGuardian(pos.coords.accuracy || 50);
+  }, () => {}, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+  const s = document.getElementById("guard-on"); if (s) s.hidden = false;
+}
+function revisarGuardian(precision){
+  if (!posicionUsuario || precision > 150) return;
+  const noche = esNoche(), ahora = Date.now();
+  for (const z of ZONAS_ALERTA){
+    if ((noche ? z.color_noche : z.color_dia) !== "roja") continue;
+    const borde = distanceKm(posicionUsuario.lat, posicionUsuario.lng, z.lat, z.lng) * 1000 - z.radio_m;
+    const antes = guardianPrev[z.nombre];
+    guardianPrev[z.nombre] = borde;
+    if (guardianAvisado[z.nombre] && ahora - guardianAvisado[z.nombre] < 10 * 60 * 1000) continue;
+    let clave = null;
+    if (borde <= 0 && (antes === undefined || antes > 0)) clave = "guard_dentro";
+    else if (borde > 0 && borde < 250 && antes !== undefined && antes - borde > 15) clave = "guard_hacia";
+    if (!clave) continue;
+    guardianAvisado[z.nombre] = ahora;
+    avisoGuardian(clave, z);
+    break;
+  }
+}
+function avisoGuardian(clave, z){
+  const aviso = lang === "es" && z.aviso ? " " + z.aviso : "";
+  document.getElementById("guard-txt").textContent = "⚠️ " + t(clave, { z: z.nombre }) + aviso;
+  semaforoAqui(false);
+  if (!destinoSeguro) destinoSeguro = calcDestinoSeguro(posicionUsuario, null);
+  document.getElementById("guard-btn").hidden = !destinoSeguro;
+  document.getElementById("guard-alerta").hidden = false;
+  if (navigator.vibrate) navigator.vibrate([400, 150, 400, 150, 400]);
+  hablar(L => t("sem_habla", { a: t(clave, { z: z.nombre }, L) }, L));
+  registrarEvento("alerta_zona", null, z.nombre);
 }
 
 (function iniciarChile(){
@@ -5138,6 +5213,13 @@ function irZonaSegura(){
   document.getElementById("sos-cerrar").addEventListener("click", () => { sos.hidden = true; });
   sos.addEventListener("click", e => { if (e.target === sos) sos.hidden = true; });
   document.getElementById("sem-aqui-btn").addEventListener("click", irZonaSegura);
+  document.getElementById("guard-btn").addEventListener("click", () => { document.getElementById("guard-alerta").hidden = true; irZonaSegura(); });
+  document.getElementById("guard-ok").addEventListener("click", () => { document.getElementById("guard-alerta").hidden = true; });
+  // Si el permiso de ubicación ya está dado, el guardián parte solo; si no, parte al tocar 📍.
+  document.getElementById("btn-locate").addEventListener("click", iniciarGuardian);
+  if (navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({ name: "geolocation" }).then(p => { if (p.state === "granted") iniciarGuardian(); }).catch(() => {});
+  }
   zoneSelect.addEventListener("change", () => semaforoAqui(false));
   cargarSemaforo().then(() => semaforoAqui(false));
 })();
